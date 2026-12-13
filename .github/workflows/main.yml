@@ -1,6 +1,12 @@
 name: Generate SBOM Report with Syft
 
 on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'Docker image to generate SBOM for'
+        required: true
+        default: 'docker.io/kodekloud/webapp-color:latest'
   push:
     branches:
       - master
